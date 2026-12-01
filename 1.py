@@ -9,6 +9,7 @@ def part_one(provided_input: str) -> object:
 
 
 def part_two(provided_input: str) -> object:
+    """The same as Part One, but sorting in descending order rather than ascending order"""
     from math import prod
     from collections import Counter
     split_input = problem_input.splitlines()

@@ -9,7 +9,12 @@ def part_one(provided_input: str) -> object:
 
 
 def part_two(provided_input: str) -> object:
-    pass
+    from math import prod
+    from collections import Counter
+    split_input = problem_input.splitlines()
+    input_counts = Counter(split_input)
+    sorted_by_count = sorted(input_counts.items(), key=lambda x: x[1])
+    return prod(map(lambda x: int(x[0]), sorted_by_count[:3]))
 
 
 if __name__ == "__main__":

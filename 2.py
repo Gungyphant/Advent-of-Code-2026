@@ -19,7 +19,9 @@ def part_one(provided_input: str) -> object:
 
 
 def part_two(provided_input: str) -> object:
-    pass
+    """Sort the input into rr...rvv...vbb...bgg...gyy...yoo...o"""
+    provided_input = provided_input.replace("\n", "")
+    return part_one("".join(sorted(provided_input, key=lambda x: 0 if x == "r" else 6 - ORDER.index(x))))
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@ from utils import *
 
 
 def solve_barcode(barcode: str) -> int:
+    """Find the minimum number of instructions to generate barcode"""
     for length in range(1, len(barcode) + 1):
         instructions: list[str | None] = [None for _ in range(length)]
         for i, colour in enumerate(barcode):
@@ -19,6 +20,7 @@ def solve_barcode(barcode: str) -> int:
 
 
 def part_one(provided_input: str) -> object:
+    """Use solve_barcode on every barcode and find the total"""
     result = 0
     for barcode in provided_input.splitlines():
         result += solve_barcode(barcode)
@@ -26,6 +28,7 @@ def part_one(provided_input: str) -> object:
 
 
 def part_two(provided_input: str) -> object:
+    """Convert the input to one barcode and use solve_barcode on it"""
     return solve_barcode(provided_input.replace("\n", ""))
 
 

@@ -2,6 +2,7 @@ from utils import *
 
 
 def part_one(provided_input: str) -> object:
+    """Consider every square position and size, and see if it exists"""
     grid = Grid(provided_input, lambda x: x == "#")
     width, height = grid.width, grid.height
     result = 0
@@ -16,6 +17,9 @@ def part_one(provided_input: str) -> object:
 
 
 def part_two(provided_input: str) -> object:
+    """Like part_one, but instead of square size there's a primary_square_delta (distance parallel to the unrotated
+    side), and a seconary_square_delta (distance perpendicular to the unrotated side)
+    """
     grid = Grid(provided_input, lambda x: x == "#")
     width, height = grid.width, grid.height
     result = 0
@@ -46,20 +50,20 @@ def part_two(provided_input: str) -> object:
 
 
 if __name__ == "__main__":
-    print(part_two("""#..#..#
-.......
-.......
-#..#..#
-.......
-.......
-#..#..#"""))
-    print(part_two("""..#....
-....#..
-.#....#
-...#...
-#....#.
-..#....
-....#.."""))
+#     print(part_two("""#..#..#
+# .......
+# .......
+# #..#..#
+# .......
+# .......
+# #..#..#"""))
+#     print(part_two("""..#....
+# ....#..
+# .#....#
+# ...#...
+# #....#.
+# ..#....
+# ....#.."""))
     with open("input 3.txt") as f:
         problem_input = f.read()
     print(part_one(problem_input))

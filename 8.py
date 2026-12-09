@@ -1,3 +1,5 @@
+from functools import cache
+
 from utils import *
 
 
@@ -22,6 +24,7 @@ def part_one(provided_input: str) -> object:
 
 
 def round(num) -> int:
+    """Like builtins.round, except .5 rounds up"""
     integer, fraction = divmod(num, 1)
     if fraction >= 0.5:
         return int(integer + 1)
@@ -29,7 +32,9 @@ def round(num) -> int:
         return int(integer)
 
 
+@cache
 def get_char_at_position(seed: str, char_index: int) -> str:
+    """Recursively get the letter it copied from"""
     from math import sqrt
     if char_index < len(seed):
         return seed[char_index]
@@ -44,6 +49,7 @@ def get_char_at_position(seed: str, char_index: int) -> str:
 
 
 def part_two(provided_input: str) -> object:
+    """Use get_char_at_position on every letter of the password"""
     seed, password_start, password_length = parse_input(provided_input)
     password_start += 100_000_000_000_000
     return "".join(map(lambda x: get_char_at_position(seed, x), range(password_start - 1, password_start + password_length - 1)))
